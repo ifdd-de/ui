@@ -1,3 +1,7 @@
 default_context:
   ifdd_ui_prj_name: Minimal UI
   ifdd_ui_aspects: '["product"]'
+  # role names other than the defaults (shared with be and keycloak)
+  ifdd_be_role_nodes_read: "example_nodes_ro"
+  ifdd_be_role_nodes_write: "example_nodes_rw"
+  ifdd_keycloak_role_nodes_priv: "example_nodes_priv"

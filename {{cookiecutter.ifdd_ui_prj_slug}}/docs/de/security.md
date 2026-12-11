@@ -23,9 +23,13 @@ ohnehin.
 
 Die UI liest die Client-Rollen von `{{ cookiecutter.ifdd_oidc_client_id }}`
 (`resource_access`) aus ID-Token und Userinfo. Sie kennt die Rollen
-`ifdd_nodes_ro`, `ifdd_nodes_rw` und `ifdd_nodes_priv`; diese Namen stehen
-fest in `src/permissions.js` und kommen nicht aus den Variablen. Ein
-Benutzer ohne eine davon bekommt keine Daten: Das Backend antwortet 403.
+`{{ cookiecutter.ifdd_be_role_nodes_read }}`,
+`{{ cookiecutter.ifdd_be_role_nodes_write }}` und
+`{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}`. Die Namen kommen aus den
+Variablen `ifdd_be_role_nodes_read`, `ifdd_be_role_nodes_write` und
+`ifdd_keycloak_role_nodes_priv`, die das be- und das keycloak-Template teilen,
+und stehen in `src/Template.js`. Ein Benutzer ohne eine davon sieht keine
+Aspekte und bekommt keine Daten: Das Backend antwortet 403.
 
 ## Härtung im Browser
 

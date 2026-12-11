@@ -80,6 +80,12 @@ jobs:
             echo "the hook should have rejected the network name"; exit 1
           fi
 
+      - name: The hook rejects a role name that is no plain name
+        run: |
+          if cookiecutter --no-input --output-dir rejected-role template 'ifdd_be_role_nodes_read=a"b'; then
+            echo "the hook should have rejected the role name"; exit 1
+          fi
+
       - name: Install
         working-directory: ${{ env.INSTANCE }}
         # No lockfile is shipped, because the project name is templated.

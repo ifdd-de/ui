@@ -21,9 +21,13 @@ the access token. What the UI hides from a user, the backend refuses anyway.
 
 The UI reads the client roles of `{{ cookiecutter.ifdd_oidc_client_id }}`
 (`resource_access`) from the ID token and the userinfo response. It knows
-the roles `ifdd_nodes_ro`, `ifdd_nodes_rw` and `ifdd_nodes_priv`; these
-names are fixed in `src/permissions.js`, not taken from the variables. A
-user without one of them gets no data: the backend answers 403.
+the roles `{{ cookiecutter.ifdd_be_role_nodes_read }}`,
+`{{ cookiecutter.ifdd_be_role_nodes_write }}` and
+`{{ cookiecutter.ifdd_keycloak_role_nodes_priv }}`. The names come from the
+variables `ifdd_be_role_nodes_read`, `ifdd_be_role_nodes_write` and
+`ifdd_keycloak_role_nodes_priv`, which the be and keycloak templates share,
+and stand in `src/Template.js`. A user without one of them sees no aspects and
+gets no data: the backend answers 403.
 
 ## Browser hardening
 

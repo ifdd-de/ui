@@ -10,6 +10,7 @@ variable.
 | Path | Purpose |
 |---|---|
 | `src/Env.js` | the configuration of the instance (rendered, on the skip list) |
+| `src/Template.js` | version and role names from the variables (rendered, not on the skip list) |
 | `src/auth/` | OIDC login, token renewal, roles, the authenticated data provider |
 | `src/ifdd/` | aspects (`registry.jsx`), resources, tabs, field components, vocabularies |
 | `src/ifdd_backend_provider.js` | the react-admin data provider for the backend |
@@ -30,7 +31,6 @@ variable.
 | `ifddUrlType` | `{{ cookiecutter.ifdd_type_url }}` |
 | `ifddUrlUnit` | `{{ cookiecutter.ifdd_unit_url }}` |
 | `ifddTitle` | `{{ cookiecutter.ifdd_ui_title }}` |
-| `ifddVersion` | `{{ cookiecutter.ifdd_ui_version }}` |
 | `ifddAspects` | `{{ cookiecutter.ifdd_ui_aspects }}` |
 | `ifddShowExplorer` | `{{ "true" if cookiecutter.ifdd_ui_show_explorer == "y" else "false" }}` |
 | `ifddAuthProvider` | `{{ cookiecutter.ifdd_oidc_provider }}` |

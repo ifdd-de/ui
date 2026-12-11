@@ -1,10 +1,12 @@
+import {roleNodesPriv, roleNodesRead, roleNodesWrite} from './Template';
+
 export const ROLES = {
-    ifdd_nodes_priv: 'ifdd_nodes_priv',
-    ifdd_nodes_ro: 'ifdd_nodes_ro',
-    ifdd_nodes_rw: 'ifdd_nodes_rw',
+    nodesPriv: roleNodesPriv,
+    nodesRead: roleNodesRead,
+    nodesWrite: roleNodesWrite,
 };
 
-export const READ_ROLES = [ROLES.ifdd_nodes_priv, ROLES.ifdd_nodes_ro, ROLES.ifdd_nodes_rw];
+export const READ_ROLES = [ROLES.nodesPriv, ROLES.nodesRead, ROLES.nodesWrite];
 
 export const hasRole = (permissions, roleOrRoles) => {
     if (!Array.isArray(permissions)) return false;

@@ -4,6 +4,7 @@ import {AdminContext} from 'react-admin';
 import polyglotI18nProvider from 'ra-i18n-polyglot';
 import english from '../src/i18n/en';
 import {Dashboard} from '../src/Dashboard';
+import {roleNodesRead} from '../src/Template';
 
 vi.mock('react-oidc-context', () => ({useAuth: () => ({isAuthenticated: false})}));
 
@@ -30,7 +31,7 @@ describe('dashboard', () => {
     });
 
     it('shows the aspects and no hint with a read role', async () => {
-        await renderDashboard({permissions: ['ifdd_nodes_ro'], permissionsLoaded: true});
+        await renderDashboard({permissions: [roleNodesRead], permissionsLoaded: true});
         expect(screen.getAllByRole('link').length).toBeGreaterThan(0);
         expect(screen.queryByRole('status')).toBeNull();
     });

@@ -34,12 +34,13 @@ Versionen innerhalb dieser Bereiche. In der Instanz eine
 
 | Wert | Hier | Quelle |
 |---|---|---|
-| Version der Instanz | `{{ cookiecutter.ifdd_ui_version }}` | Template-Variable `ifdd_ui_version`; `package.json`, Image-Tag, `ifddVersion` in `src/Env.js` |
+| Version der Instanz | `{{ cookiecutter.ifdd_ui_version }}` | Template-Variable `ifdd_ui_version`; `package.json`, Image-Tag, `ifddVersion` in `src/Template.js` |
 
 Das Schema ist `YY.MM.N`. Die Version kommt aus dem Template, nicht aus
 `.cookiecutter_all.yaml`; eine neue Template-Version bringt sie also mit
-`cruft update`; `src/Env.js` steht auf der Skip-Liste und behält seinen Wert,
-bis man ihn ändert.
+`cruft update`: `src/Template.js` enthält sie und steht nicht auf der
+Skip-Liste. Die `src/Env.js` einer Instanz aus einem früheren Template
+exportiert noch ein `ifddVersion`; das liest nichts mehr.
 
 ## Tests
 

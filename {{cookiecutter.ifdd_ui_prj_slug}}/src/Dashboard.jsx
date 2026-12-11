@@ -11,7 +11,8 @@ import {useEffect, useState} from 'react';
 import {useTranslate} from 'react-admin';
 import {useAuth} from 'react-oidc-context';
 
-import {ifddDashboardImage, ifddTitle, ifddUrlRest, ifddVersion} from './Env';
+import {ifddDashboardImage, ifddTitle, ifddUrlRest} from './Env';
+import {ifddVersion} from './Template';
 import {aspects} from './ifdd/registry';
 import {READ_ROLES, hasRole} from './permissions';
 
