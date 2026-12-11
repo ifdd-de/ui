@@ -10,7 +10,6 @@ export const ifddUrlUnit = "{{cookiecutter.ifdd_unit_url}}";
 export const ifddBackgroundImage = "/Main_IFDD.jpg";
 export const ifddDashboardImage = "/Main_IFDD_white.jpg";
 export const ifddTitle = "{{cookiecutter.ifdd_ui_title}}";
-export const ifddVersion = "{{cookiecutter.ifdd_ui_version}}";
 
 // Aspects this instance exposes. Each entry must be present in the aspect
 // registry (src/ifdd/registry.jsx).

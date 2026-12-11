@@ -2,6 +2,23 @@
 
 The version scheme follows the other IFDD templates: `YY.MM.N`.
 
+## [Unreleased]
+
+- New rendered file `src/Template.js` with the values of the template
+  variables that the instance does not change. It is not on the skip list, so
+  `cruft update` keeps it current.
+- The client roles that open the aspects are no longer fixed in
+  `src/permissions.js`. They come from the variables `ifdd_be_role_nodes_read`,
+  `ifdd_be_role_nodes_write` and `ifdd_keycloak_role_nodes_priv`, which the be
+  and keycloak templates share, through `src/Template.js`; the hook accepts
+  letters, digits, `.`, `_` and `-` only. Before, an installation with other
+  role names showed no aspects. Defaults unchanged. Fixture `single-aspect`
+  renders other names; new tests `permissions.test.jsx`, `version.test.jsx`.
+- `ifddVersion` moved from `src/Env.js` to `src/Template.js`. `src/Env.js`
+  is on the skip list, so the dashboard showed the version of the template the
+  instance was generated from, also after `cruft update`. The `ifddVersion` in
+  the `src/Env.js` of an existing instance is no longer read.
+
 ## [26.11.11] - 2026-11-24
 
 - Version aligned across all ifdd-de repositories: `ifdd_ui_version` 26.11.11.

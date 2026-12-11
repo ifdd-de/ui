@@ -10,6 +10,7 @@ ist.
 | Pfad | Zweck |
 |---|---|
 | `src/Env.js` | die Konfiguration der Instanz (gerendert, auf der Skip-Liste) |
+| `src/Template.js` | Version und Rollennamen aus den Variablen (gerendert, nicht auf der Skip-Liste) |
 | `src/auth/` | OIDC-Anmeldung, Token-Erneuerung, Rollen, der angemeldete Data Provider |
 | `src/ifdd/` | Aspekte (`registry.jsx`), Ressourcen, Reiter, Feldkomponenten, Vokabulare |
 | `src/ifdd_backend_provider.js` | der react-admin-Data-Provider für das Backend |
@@ -30,7 +31,6 @@ ist.
 | `ifddUrlType` | `{{ cookiecutter.ifdd_type_url }}` |
 | `ifddUrlUnit` | `{{ cookiecutter.ifdd_unit_url }}` |
 | `ifddTitle` | `{{ cookiecutter.ifdd_ui_title }}` |
-| `ifddVersion` | `{{ cookiecutter.ifdd_ui_version }}` |
 | `ifddAspects` | `{{ cookiecutter.ifdd_ui_aspects }}` |
 | `ifddShowExplorer` | `{{ "true" if cookiecutter.ifdd_ui_show_explorer == "y" else "false" }}` |
 | `ifddAuthProvider` | `{{ cookiecutter.ifdd_oidc_provider }}` |
