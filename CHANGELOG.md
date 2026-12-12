@@ -2,8 +2,10 @@
 
 The version scheme follows the other IFDD templates: `YY.MM.N`.
 
-## [Unreleased]
+## [26.12.11] - 2026-12-11
 
+- Version aligned across all ifdd-de repositories (26.12.11).
+- `ifdd_ui_version` 26.12.11.
 - New rendered file `src/Template.js` with the values of the template
   variables that the instance does not change. It is not on the skip list, so
   `cruft update` keeps it current.
