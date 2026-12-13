@@ -1,6 +1,24 @@
 # Changelog
 
-The version scheme follows the other IFDD templates: `YY.MM.N`.
+The version scheme follows the other IFDD templates: `YY.MM.XY`, X is the
+variant (0 development/demo, 1 first production variant, …), Y the attempt;
+releases before 26.11.11 followed `YY.MM.N`.
+
+## [26.12.12] - 2026-12-13
+
+- Version aligned across all ifdd-de repositories (26.12.12).
+- Embedded objects are shown by type, one component per type in
+  `src/ifdd/fields/typed/` with a registry: `qudt:QuantityValue` as before,
+  `geo:Feature` (GIS reference) as "identifier (source)", `geo:Geometry` as
+  latitude and longitude of a CRS84 point (other geometries as WKT text).
+- An embedded object of any other type is shown as compact JSON; before,
+  it was left out.
+- Translations en/de for the hemispheres and a GIS reference without
+  identifier (`ifdd.geo.*`); new tests `tests/typedFields.test.jsx`.
+- Version scheme in the texts: `YY.MM.XY` (before `YY.MM.N`).
+- A quantity value takes its unit from `qudt:hasUnit`; the QUDT 3.5.4 schema
+  defines no `qudt:unit`, which is no longer read. Data with `qudt:unit` shows
+  the number without unit.
 
 ## [26.12.11] - 2026-12-11
 

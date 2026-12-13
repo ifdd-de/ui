@@ -36,7 +36,9 @@ Versionen innerhalb dieser Bereiche. In der Instanz eine
 |---|---|---|
 | Version der Instanz | `{{ cookiecutter.ifdd_ui_version }}` | Template-Variable `ifdd_ui_version`; `package.json`, Image-Tag, `ifddVersion` in `src/Template.js` |
 
-Das Schema ist `YY.MM.N`. Die Version kommt aus dem Template, nicht aus
+Das Schema ist `JJ.MM.XY`: X ist die Variante (0 Entwicklung/Demo, 1 erste
+prod-Variante, …), Y der Versuch; Releases vor 26.11.11 folgten `JJ.MM.N`.
+Die Version kommt aus dem Template, nicht aus
 `.cookiecutter_all.yaml`; eine neue Template-Version bringt sie also mit
 `cruft update`: `src/Template.js` enthält sie und steht nicht auf der
 Skip-Liste. Die `src/Env.js` einer Instanz aus einem früheren Template

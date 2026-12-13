@@ -17,8 +17,9 @@ const plain = (value) => (value && typeof value === 'object' ? value['@value'] ?
 /**
  * Renders a QUDT QuantityValue as "<number> <unit>".
  *
- * The unit is an IRI of the unit service (ifdd-de/unit). Its symbol and its
- * name in the UI language come from the unit's document, fetched once per
+ * The unit (qudt:hasUnit; the QUDT 3.5.4 schema defines no qudt:unit) is an
+ * IRI of the unit service (ifdd-de/unit). Its symbol and its name in the UI
+ * language come from the unit's document, fetched once per
  * session; the unit links to that document, so a user can read what it
  * means. Without the document the last segment of the IRI is shown.
  */
@@ -27,7 +28,7 @@ export const QuantityValueField = ({source, label}) => {
     const locale = useLocale() || navigator.language || 'en-US';
     const language = useLanguage();
     const quantity = record ? record[source] : undefined;
-    const unitIri = quantity ? plain(qudt(quantity, 'unit')) : undefined;
+    const unitIri = quantity ? plain(qudt(quantity, 'hasUnit')) : undefined;
     const {node: unit} = useNode(unitIri);
 
     if (!quantity) return null;

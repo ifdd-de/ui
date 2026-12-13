@@ -36,7 +36,9 @@ must be repeatable.
 |---|---|---|
 | version of the instance | `{{ cookiecutter.ifdd_ui_version }}` | template variable `ifdd_ui_version`; `package.json`, image tag, `ifddVersion` in `src/Template.js` |
 
-The scheme is `YY.MM.N`. The version comes from the template, not from
+The scheme is `YY.MM.XY`: X is the variant (0 development/demo, 1 first
+production variant, …), Y the attempt; releases before 26.11.11 followed
+`YY.MM.N`. The version comes from the template, not from
 `.cookiecutter_all.yaml`, so a new template version brings it with
 `cruft update`: `src/Template.js` holds it and is not on the skip list. The
 `src/Env.js` of an instance from an earlier template still exports an
