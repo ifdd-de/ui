@@ -32,7 +32,7 @@ const RECORD = {
     [`${NAME}:ratedVoltage`]: {
         '@type': 'http://qudt.org/schema/qudt/QuantityValue',
         'http://qudt.org/schema/qudt/numericValue': 110,
-        'http://qudt.org/schema/qudt/unit': {'@id': `${ifddUrlUnit}/unit/KiloV`},
+        'http://qudt.org/schema/qudt/hasUnit': {'@id': `${ifddUrlUnit}/unit/KiloV`},
     },
     'product:objName': 'Breaker 1',
 };
@@ -158,5 +158,18 @@ describe('rendering', () => {
         expect(unit.closest('a').getAttribute('href')).toBe(`${ifddUrlUnit}/unit/KiloV`);
         expect(unit.getAttribute('title')).toBe('Kilovolt');
         expect(screen.getByText(/^110/)).toBeInTheDocument();
+    });
+
+    it('takes the unit from qudt:hasUnit only (QUDT 3.5.4 defines no qudt:unit)', async () => {
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => respond(url));
+        const quantity = {
+            '@type': 'http://qudt.org/schema/qudt/QuantityValue',
+            'http://qudt.org/schema/qudt/numericValue': 110,
+            'http://qudt.org/schema/qudt/unit': {'@id': `${ifddUrlUnit}/unit/KiloV`},
+        };
+        const record = {...RECORD, [`${NAME}:ratedVoltage`]: quantity};
+        renderInAdmin(<QuantityValueField source={`${NAME}:ratedVoltage`} label="Rated voltage"/>, {record});
+        expect(await screen.findByText(/^110/)).toBeInTheDocument();
+        expect(screen.queryByRole('link')).toBeNull();     // no unit, not even its IRI
     });
 });

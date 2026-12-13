@@ -13,15 +13,18 @@ import {
 } from 'react-admin';
 import {ifddUrlRest, ifddUrlSchema} from '../../Env';
 import {aspectOfResource, showPath} from '../tabs';
-import {QuantityValueField} from './QuantityValueField';
+import {JsonFallback} from './typed/JsonFallback';
+import {rendererFor, rendererNamed} from './typed/registry';
+import {TypedList} from './typed/TypedList';
 
 // The XML Schema namespace is canonically http://; some backends emit https://.
 // Both are accepted so that a scheme mismatch cannot silently blank a field.
 const XSD = ['http://www.w3.org/2001/XMLSchema#', 'https://www.w3.org/2001/XMLSchema#'];
-const QUDT_QUANTITY_VALUE = ['http://qudt.org/schema/qudt/QuantityValue', 'https://qudt.org/schema/qudt/QuantityValue'];
 
 const SINGLE_REFERENCE = 'single_reference';
 const MULTIPLE_REFERENCE = 'multiple_reference';
+const TYPED_LIST = 'typedList';
+const UNKNOWN = 'unknown';
 
 const xsdType = (type, name) => XSD.some(base => type === base + name);
 
@@ -30,26 +33,32 @@ const xsdType = (type, name) => XSD.some(base => type === base + name);
  *
  * The record comes out of the query cache, so it must not be mutated here.
  * Plain JSON values (a string, a number) are what the backend's compaction
- * gives for terms without a datatype.
+ * gives for terms without a datatype. Embedded objects get the name of their
+ * renderer (typed/registry.jsx); objects no renderer knows are 'unknown' and
+ * are shown as JSON rather than left out.
  */
 const kindOf = (value) => {
     if (value === null || value === undefined || value === '') return null;
     if (['string', 'number', 'boolean'].includes(typeof value)) return 'plain';
     if (Array.isArray(value)) {
         if (value.length === 0) return null;
-        return value.every(item => item && typeof item === 'object' && '@id' in item)
-            ? MULTIPLE_REFERENCE : 'list';
+        if (value.every(item => item && typeof item === 'object' && '@id' in item)) return MULTIPLE_REFERENCE;
+        if (value.every(item => item && typeof item === 'object' && !('@value' in item))) {
+            return value.every(item => rendererFor(item)?.Value) ? TYPED_LIST : UNKNOWN;
+        }
+        return 'list';
     }
     if (typeof value !== 'object') return null;
     if ('@id' in value) return SINGLE_REFERENCE;
+    const renderer = rendererFor(value);
+    if (renderer) return renderer.name;
     const type = value['@type'];
-    if (QUDT_QUANTITY_VALUE.includes(type)) return 'quantityValue';
     if ('@value' in value) {
         if (xsdType(type, 'dateTime')) return 'dateTime';
         if (xsdType(type, 'date')) return 'date';
         return 'string';
     }
-    return null;
+    return UNKNOWN;
 };
 
 /** Text of a list of plain or typed values, e.g. tags. */
@@ -137,9 +146,6 @@ export const LiteralField = ({
         case 'date':
             field = <InValue value={value}><DateField label={label} source="@value" {...rest} /></InValue>;
             break;
-        case 'quantityValue':
-            field = <QuantityValueField label={label} source={source} {...rest} />;
-            break;
         case SINGLE_REFERENCE: {
             const resource = resourceOf(value['@id']);
             const tab = tabPath || aspectOfResource(resource);
@@ -186,8 +192,18 @@ export const LiteralField = ({
             );
             break;
         }
-        default:
-            return null;
+        case TYPED_LIST:
+            field = <FunctionField label={label} render={() => <TypedList values={value}/>}/>;
+            break;
+        case UNKNOWN:
+            field = <FunctionField label={label} render={() => <JsonFallback value={value}/>}/>;
+            break;
+        default: {
+            // Embedded objects: one renderer per type, see typed/registry.jsx.
+            const renderer = rendererNamed(kind);
+            if (!renderer) return null;
+            field = renderer.field({label, source, value, rest});
+        }
     }
 
     return (

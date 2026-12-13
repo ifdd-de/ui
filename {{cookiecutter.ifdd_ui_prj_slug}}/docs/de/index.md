@@ -40,6 +40,18 @@ Beschriftung, gilt die Übersetzung (`ifdd.field.<term>`, Reitertitel
 `ifdd.aspect.<name>` oder `ifdd.context.<name>`), dann der bloße Name. Eine
 Beschriftung ändert man im Vokabular, nicht in diesem Repository.
 
+Eingebettete Objekte werden nach ihrem Typ angezeigt, eine Komponente je Typ
+in `src/ifdd/fields/typed/` (Registry `registry.jsx`):
+
+| Typ | Anzeige |
+|---|---|
+| `qudt:QuantityValue` | Zahl und Einheitenzeichen |
+| `geo:Feature` (GIS-Verweis mit `dct:identifier`, `dct:source`) | „Kennung (Quelle)“, die IRI der Quelle als Tooltip |
+| `geo:Geometry` (`geo:asWKT`) | ein Punkt in CRS84 als Breite und Länge in der Sprache der Oberfläche, der WKT-Text als Tooltip; jede andere Geometrie als WKT-Text |
+| jedes andere Objekt | kompaktes JSON, damit kein Wert wegfällt |
+
+Ein neuer Typ ist eine neue Datei und ein Eintrag in der Registry.
+
 Ein Datensatz öffnet im Reiter seines Aspekts (`/<resource>/<id>/show/<aspect>`).
 Eine URL mit einem Reiter, den der Datensatz nicht hat, oder mit einem
 Domain-Kontext, den der Benutzer nicht lesen darf, öffnet den Aspekt-Reiter

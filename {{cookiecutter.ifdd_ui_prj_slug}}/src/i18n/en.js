@@ -67,6 +67,13 @@ export default {
             c_validNotBefore: 'Valid from',
             c_validNotAfter: 'Valid until',
         },
+        geo: {
+            north: 'N',
+            south: 'S',
+            east: 'E',
+            west: 'W',
+            noIdentifier: 'no identifier',
+        },
         ui: {
             showAllProperties: 'Show all properties',
             hideAllProperties: 'Hide all properties',

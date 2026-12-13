@@ -64,6 +64,13 @@ export default {
             c_validNotBefore: 'Gültig ab',
             c_validNotAfter: 'Gültig bis',
         },
+        geo: {
+            north: 'N',
+            south: 'S',
+            east: 'O',
+            west: 'W',
+            noIdentifier: 'ohne Kennung',
+        },
         ui: {
             showAllProperties: 'Alle Eigenschaften anzeigen',
             hideAllProperties: 'Eigenschaften ausblenden',

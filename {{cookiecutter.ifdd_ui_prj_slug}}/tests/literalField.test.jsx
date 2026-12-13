@@ -38,11 +38,14 @@ describe('JSON-LD value classification', () => {
         expect(kindOf({'@type': 'http://qudt.org/schema/qudt/QuantityValue'})).toBe('quantityValue');
     });
 
-    it('returns null for empty and unknown values', () => {
+    it('returns null for empty values', () => {
         expect(kindOf(undefined)).toBeNull();
         expect(kindOf('')).toBeNull();
         expect(kindOf([])).toBeNull();
-        expect(kindOf({foo: 'bar'})).toBeNull();
+    });
+
+    it('marks unknown objects, which are shown as JSON (see typedFields.test.jsx)', () => {
+        expect(kindOf({foo: 'bar'})).toBe('unknown');
     });
 });
 

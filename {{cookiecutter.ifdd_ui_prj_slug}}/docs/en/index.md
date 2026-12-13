@@ -39,6 +39,18 @@ vocabulary has no label, the translation is used (`ifdd.field.<term>`, tab
 titles `ifdd.aspect.<name>` or `ifdd.context.<name>`), then the plain name.
 To change a label, change the vocabulary, not this repository.
 
+Embedded objects are shown by their type, one component per type in
+`src/ifdd/fields/typed/` (registry `registry.jsx`):
+
+| Type | Shown as |
+|---|---|
+| `qudt:QuantityValue` | number and unit symbol |
+| `geo:Feature` (GIS reference with `dct:identifier`, `dct:source`) | "identifier (source)", the source IRI as tooltip |
+| `geo:Geometry` (`geo:asWKT`) | a CRS84 point as latitude and longitude in the language of the UI, the WKT as tooltip; any other geometry as WKT text |
+| any other object | compact JSON, so that no value is left out |
+
+A new type is a new file and one entry in the registry.
+
 A record opens in the tab of its aspect (`/<resource>/<id>/show/<aspect>`).
 A URL with a tab the record does not have, or a domain context the user may
 not read, opens the aspect tab with a notice. Every vocabulary and unit
