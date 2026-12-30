@@ -9,6 +9,8 @@ export default defineConfig({
     },
     build: {
         outDir: 'build',
+        // names-callback.html: the hidden sign-in of src/auth/foreignNames.js
+        rolldownOptions: {input: ['index.html', 'names-callback.html']},
     },
     test: {
         environment: 'jsdom',

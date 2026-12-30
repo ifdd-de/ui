@@ -64,6 +64,7 @@ export default {
             c_validNotBefore: 'Gültig ab',
             c_validNotAfter: 'Gültig bis',
         },
+        foreign: {all: 'Alle %{count} zeigen'},
         geo: {
             north: 'N',
             south: 'S',

@@ -1,4 +1,7 @@
 import {ifddAuthProvider, ifddOidcClientId} from '../Env';
+import {otherBackends} from '../ifdd/otherBackends';
+import {forgetForeign} from './foreignNames';
+import {signIn} from './signIn';
 
 // Keycloak: the client roles of this client, which the realm puts into the
 // ID token and the userinfo response (both end up in user.profile).
@@ -15,12 +18,13 @@ const rolesFromUser = (user) => {
 export const createRaAuthProvider = () => auth => ({
     login: () => {
         if (!auth.isAuthenticated) {
-            auth.signinRedirect();
+            signIn(auth);
         }
         return Promise.resolve();
     },
 
     logout: () => {
+        forgetForeign(otherBackends).catch(() => {});
         auth.removeUser();
         auth.signoutRedirect();
         return Promise.resolve();

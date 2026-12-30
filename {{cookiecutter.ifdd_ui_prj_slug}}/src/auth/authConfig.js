@@ -17,15 +17,13 @@ const getAuthConfig = () => {
         scope: 'openid profile email',
         automaticSilentRenew: true,
         silentRequestTimeout: 10000,
-        accessTokenExpiringNotificationTime: 600,
+        accessTokenExpiringNotificationTimeInSeconds: 600,
         monitorSession: false,
         silentRequestUsingForm: true,
         loadUserInfo: true,
         filterProtocolClaims: true,
         revokeAccessTokenOnSignout: true,
         userStore: new WebStorageStateStore({store: window.localStorage}),
-        onAccessTokenExpired: () => window.location.reload(),
-        onSilentRenewError: error => console.error('Silent token renewal error', error),
     };
 
     const providerConfigs = {

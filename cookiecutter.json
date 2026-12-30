@@ -9,6 +9,7 @@
   "ifdd_ui_enable_letsencrypt": "n",
   "ifdd_ui_aspects": "[\"product\", \"function\", \"location\", \"organisation\", \"project\"]",
   "ifdd_ui_show_explorer": "n",
+  "ifdd_ui_other_backends": "[]",
   "ifdd_be_url": "http://data",
   "ifdd_schema_url": "http://schema:80",
   "ifdd_type_url": "http://type:80",
