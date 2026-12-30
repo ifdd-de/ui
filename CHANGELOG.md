@@ -4,8 +4,10 @@ The version scheme follows the other IFDD templates: `YY.MM.XY`, X is the
 variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`.
 
-## [Unreleased]
+## [26.12.13] - 2026-12-31
 
+- Version aligned across all ifdd-de repositories (26.12.13).
+- `ifdd_ui_version` 26.12.13.
 - With `realm` in `ifdd_ui_other_backends` the links to objects of other
   backends carry their names, asked for at that backend with a token that can
   read names only (`POST /names` of ifdd-be-core).
