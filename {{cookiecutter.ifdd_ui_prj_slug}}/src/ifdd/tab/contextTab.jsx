@@ -1,4 +1,7 @@
-import {TabbedShowLayout, useRecordContext, useTranslate} from 'react-admin';
+import {useState} from 'react';
+import {Button, Labeled, TabbedShowLayout, useRecordContext, useTranslate} from 'react-admin';
+import Stack from '@mui/material/Stack';
+import {KeyboardArrowDown, KeyboardArrowUp} from '@mui/icons-material';
 import ExtensionIcon from '@mui/icons-material/Extension';
 import {kindOf, LiteralField} from '../fields/LiteralField';
 import {PropertiesField} from '../fields/PropertiesField';
@@ -19,6 +22,9 @@ import {inLanguage, useLanguage, useVocabulary} from '../vocabulary';
  * translation is used (ifdd.field.<term>, ifdd.aspect.<name>,
  * ifdd.context.<name>), then the plain name. No field list has to be written
  * per context.
+ *
+ * Terms of a group (`group` in the vocabulary, sh:group) stand together below
+ * the other values, in a section that is closed at first (TermGroup).
  */
 
 const PROPERTIES = 'properties';     // the id/value/validity table of the IFDD schemas
@@ -62,12 +68,59 @@ export const rowsOf = (record, name, namespace, nodes = {}, language = 'en', tra
                 comment: inLanguage(node.comment, language),
                 order,
                 tabPath: contextOfClass(node.range),
+                group: node.group || null,
             };
         })
         .sort((a, b) => a.order - b.order || a.term.localeCompare(b.term));
 };
 
+/** The groups of rows, in vocabulary order: [{iri, label, comment, rows}]. */
+export const groupsOf = (rows, nodes = {}, language = 'en') => {
+    const groups = {};
+    rows.filter(row => row.group).forEach(row => {
+        const node = nodes[row.group] || {};
+        groups[row.group] ??= {
+            iri: row.group,
+            label: inLanguage(node.label, language) || row.group.split(/[/#]/).pop(),
+            comment: inLanguage(node.comment, language),
+            order: node.order ?? ORDER_CACHE,
+            rows: [],
+        };
+        groups[row.group].rows.push(row);
+    });
+    return Object.values(groups).sort((a, b) => a.order - b.order || a.iri.localeCompare(b.iri));
+};
+
 const RowLabel = ({label, comment}) => <span title={comment || undefined}>{label}</span>;
+
+/** The field of a row; its label is read by the layout around it (Tab, Labeled). */
+const rowField = (row) => {
+    const label = <RowLabel label={row.label} comment={row.comment}/>;
+    return row.term === PROPERTIES
+        ? <PropertiesField key={row.source} source={row.source} label={label}/>
+        : <LiteralField key={row.source} source={row.source} label={label} tabPath={row.tabPath}/>;
+};
+
+/** A group of terms behind a button; closed for every record that is opened. */
+export const TermGroup = ({group}) => {
+    const [open, setOpen] = useState(false);
+    return (
+        <div>
+            <Button
+                label={group.label}
+                title={group.comment}
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+                startIcon={open ? <KeyboardArrowUp/> : <KeyboardArrowDown/>}
+            />
+            {open && (
+                <Stack spacing={1} sx={{pl: 2, mt: 1, borderLeft: 2, borderColor: 'divider'}}>
+                    {group.rows.map(row => <Labeled key={row.source}>{rowField(row)}</Labeled>)}
+                </Stack>
+            )}
+        </div>
+    );
+};
 
 /** The tab title: see contextTitle. The context name is shown on hover. */
 export const ContextLabel = ({name, namespace}) => {
@@ -90,14 +143,13 @@ export const ContextTab = ({name, namespace, ...props}) => {
     const language = useLanguage();
     const translate = useTranslate();
     const {nodes} = useVocabulary(namespace);
+    const rows = rowsOf(record, name, namespace, nodes, language, translate);
     return (
         <TabbedShowLayout.Tab {...props} label={<ContextLabel name={name} namespace={namespace}/>}>
-            {rowsOf(record, name, namespace, nodes, language, translate).map(row => {
-                const label = <RowLabel label={row.label} comment={row.comment}/>;
-                return row.term === PROPERTIES
-                    ? <PropertiesField key={row.source} source={row.source} label={label}/>
-                    : <LiteralField key={row.source} source={row.source} label={label} tabPath={row.tabPath}/>;
-            })}
+            {rows.filter(row => !row.group).map(rowField)}
+            {groupsOf(rows, nodes, language).map(group => (
+                <TermGroup key={`${record?.id} ${group.iri}`} group={group} label={false}/>
+            ))}
         </TabbedShowLayout.Tab>
     );
 };

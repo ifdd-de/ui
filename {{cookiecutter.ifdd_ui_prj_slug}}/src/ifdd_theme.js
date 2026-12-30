@@ -4,9 +4,12 @@ import {createTheme} from '@mui/material/styles';
 // The previous `overrides` block was silently ignored by MUI and had no effect.
 const accent = '#F9AE00';
 const ink = '#333333';
+// Every link: contrast 7:1 or more on the page, on cards and on chips.
+export const link = '#0b4a8f';
 
 export const ifddTheme = createTheme({
     palette: {
+        primary: {main: link},
         secondary: {
             light: '#0000ff',
             main: ink,
@@ -23,6 +26,12 @@ export const ifddTheme = createTheme({
         MuiButton: {
             styleOverrides: {
                 textPrimary: {color: ink},
+            },
+        },
+        // A chip one can click is a link, in a list as well as alone.
+        MuiChip: {
+            styleOverrides: {
+                clickable: {color: link},
             },
         },
         MuiCard: {

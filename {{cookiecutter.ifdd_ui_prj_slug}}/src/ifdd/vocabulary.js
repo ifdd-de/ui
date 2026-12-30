@@ -11,7 +11,7 @@ import {ifddUrlType, ifddUrlUnit} from '../Env';
  *
  *   {"@id": ".../product/serial_number", "label": {"en": …, "de": …},
  *    "comment": {…}, "order": 20, "range": "…", "quantityKind": "…",
- *    "symbol": "kV"}
+ *    "symbol": "kV", "group": ".../product/provenance"}
  *
  * The UI reads this compact form directly. Every namespace is fetched once
  * per session and shared by all tabs and records (react-query, no expiry);

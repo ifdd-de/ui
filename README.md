@@ -22,13 +22,38 @@ code; `.env` only carries what docker compose needs.
 
 | Variable | Purpose |
 |---|---|
-| `ifdd_ui_aspects` | JSON array of the aspects this instance exposes |
+| `ifdd_ui_other_backends` | JSON array of other backends whose objects this one refers to: `[{"url": "https://rest.south.grid.example.ifdd.de", "ui": "https://ui.south.grid.example.ifdd.de", "title": "Grid South"}]`. Their objects are shown as links to the UI over there. With `"realm"` (its OIDC realm) also with their names, see "Names from other backends" |
+| `ifdd_ui_aspects` | JSON array of the aspects this instance exposes, in the order of the menu; aspects of your own need no code, see "The private tree" |
 | `ifdd_ui_show_explorer` | enables the graph tab |
 | `ifdd_be_url` | backend base URL |
 | `ifdd_schema_url`, `ifdd_type_url`, `ifdd_unit_url` | schema, type and unit services; the UI reads vocabularies and units from the last two, so the CSP of the proxy must allow them in `connect-src` |
 | `ifdd_oidc_realm`, `ifdd_oidc_client_id` | OIDC endpoint and client |
 | `ifdd_be_role_nodes_read`, `ifdd_be_role_nodes_write`, `ifdd_keycloak_role_nodes_priv` | shared with the be and keycloak templates: the client roles that open the aspects (any of them); rendered into `src/Template.js`, which is not on the skip list (as `ifdd_ui_version`) |
 | `ifdd_proxy_network` | shared: external Docker network of the proxy, default `proxy-net`; the compose files join it and name it in `traefik.docker.network` |
+
+## Names from other backends
+
+Every backend has its own login, users and rights. If the browser is also
+signed in at the realm of the other backend, the UI gets a token from there in
+a hidden frame and asks `POST /names` of its ifdd-be-core for the names. The
+token belongs to a client of its own (`"client"`, default `ifdd-names`) and
+carries one role that opens names by `@id` and no document. So the other side
+decides what this UI shows, and neither side stores names of the other.
+
+Names are asked for together, kept in memory for ten minutes and never written
+to the browser's storage. Not signed in there, no right, or the other side is
+down: the link shows kind and identifier as before, after a failure the other
+side is left alone for a minute, and nothing waits for it.
+
+Needed over there: the public client with the exact redirect URI
+`<this UI>/names-callback.html`, PKCE, web origin `<this UI>`, no full scope
+but the role `ifdd_names_ro` and the audience of the backend; and `<this UI>`
+in `IFDD_CORS_ORIGINS`. Needed here, in `ifdd_proxy_csp_ui`:
+`frame-ancestors 'self'` instead of `'none'`, `'self'` and the other realm in
+`frame-src`, the other realm and backend in `connect-src` (ifdd-meta derives
+this from the setting). Both sides must be of
+the same site (one registrable domain), since browsers keep third-party
+cookies from hidden frames.
 
 ## Tabs come from the vocabularies
 
@@ -49,6 +74,9 @@ vocabulary the translation is used (`ifdd.field.<term>`; tab titles
 contexts), then the plain name. No field list has to be written per
 context. The values are direct children of the tab, so they stand one below
 the other like the fields of the base tab.
+
+The terms of a group (`sh:group`, from `slot_group` in the LinkML source) stand
+below the others in a section that is closed at first.
 
 The field component is chosen from the value: plain values, `xsd:string`,
 `xsd:dateTime`, `xsd:date` and other typed literals, lists, QUDT

@@ -42,11 +42,12 @@ jobs:
             echo "No tag yet - nothing to update from."
           fi
 
+      # The skip list of README.md: an instance keeps its own src/Env.js.
       - name: Generate from the previous tag
         if: steps.previous.outputs.tag != ''
         run: |
           cruft create --no-input --checkout "${{ steps.previous.outputs.tag }}" \
-            --skip envs --skip .env --skip src/private --output-dir rendered "$GITHUB_WORKSPACE"
+            --skip envs --skip .env --skip src/private --skip src/Env.js --output-dir rendered "$GITHUB_WORKSPACE"
           INSTANCE=$(find rendered -mindepth 1 -maxdepth 1 -type d | head -1)
           echo "INSTANCE=$INSTANCE" >> "$GITHUB_ENV"
 

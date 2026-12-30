@@ -11,9 +11,15 @@ export const ifddBackgroundImage = "/Main_IFDD.jpg";
 export const ifddDashboardImage = "/Main_IFDD_white.jpg";
 export const ifddTitle = "{{cookiecutter.ifdd_ui_title}}";
 
-// Aspects this instance exposes. Each entry must be present in the aspect
-// registry (src/ifdd/registry.jsx).
+// Aspects this instance exposes, in the order of the menu. Names and icons of
+// aspects of your own: src/private/README.md.
 export const ifddAspects = {{cookiecutter.ifdd_ui_aspects}};
+
+// Other backends whose objects this one refers to, each with its own UI and login:
+// [{url: "https://rest.south.grid.example.ifdd.de", ui: "https://ui.south.grid.example.ifdd.de", title: "Grid South",
+//   realm: "https://id.south.grid.example.ifdd.de/realms/ifdd"}]
+// With realm, the names of the objects are asked for there (src/auth/foreignNames.js).
+export const ifddOtherBackends = {{cookiecutter.ifdd_ui_other_backends}};
 
 export const ifddShowExplorer = {% if cookiecutter.ifdd_ui_show_explorer == "y" %}true{% else %}false{% endif %};
 

@@ -4,6 +4,36 @@ The version scheme follows the other IFDD templates: `YY.MM.XY`, X is the
 variant (0 development/demo, 1 first production variant, …), Y the attempt;
 releases before 26.11.11 followed `YY.MM.N`.
 
+## [Unreleased]
+
+- With `realm` in `ifdd_ui_other_backends` the links to objects of other
+  backends carry their names, asked for at that backend with a token that can
+  read names only (`POST /names` of ifdd-be-core).
+- Objects of other backends (`ifdd_ui_other_backends`) are links to the UI of
+  that backend, in the same window; in a list with own objects they were left
+  out before.
+- Reference lists with objects of several resources show all of them, one list
+  per resource; before, only those of the first resource appeared.
+- Formatted text: values of the datatype `rdf:HTML` are shown as such, cleaned
+  with DOMPurify; no images, forms or styles of their own.
+- Terms of a group (`sh:group` in the vocabulary, `slot_group` in LinkML) are
+  shown together below the other values, in a section that is closed at first.
+- Links have one colour, `#0b4a8f` (before `#1976d2`), also the chips of
+  reference lists, which were black.
+- Aspects of your own need no change of the generated code: every aspect of
+  `ifdd_ui_aspects` gets its list, show view and menu entry; before, one that
+  was not in `src/ifdd/registry.jsx` was left out with a warning in the
+  console. Icons come from `src/private/aspects.jsx`, names from
+  `src/private/i18n/<locale>.js`.
+- The page no longer flickers when the token is renewed. The whole app was
+  replaced by "Initializing authentication..." for a moment and built anew,
+  which lost open filters and the scroll position. oidc-client-ts renews in the
+  background now, ten minutes before the end; `src/auth/TokenRenewal.js` is
+  gone. A failed renewal no longer replaces the page by an error while the
+  token is still valid.
+- Sign-in comes back to the page it started from. A link to an object, e.g. in
+  an e-mail, led to the dashboard when the session had expired.
+
 ## [26.12.12] - 2026-12-13
 
 - Version aligned across all ifdd-de repositories (26.12.12).

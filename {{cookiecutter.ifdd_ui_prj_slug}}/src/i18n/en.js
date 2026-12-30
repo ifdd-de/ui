@@ -67,6 +67,7 @@ export default {
             c_validNotBefore: 'Valid from',
             c_validNotAfter: 'Valid until',
         },
+        foreign: {all: 'All %{count}'},
         geo: {
             north: 'N',
             south: 'S',
