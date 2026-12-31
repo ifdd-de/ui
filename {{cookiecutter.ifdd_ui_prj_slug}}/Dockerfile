@@ -31,7 +31,8 @@ ENV NODE_EXTRA_CA_CERTS=/usr/local/share/ifdd/extra-ca.pem
 FROM base AS deps
 WORKDIR /app
 COPY package.json ./
-RUN npm install
+# More attempts than npm's default of 2: the registry sometimes fails for a moment.
+RUN npm install --fetch-retries=5
 
 FROM base AS development
 ENV NODE_ENV=development

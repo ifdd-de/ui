@@ -124,7 +124,7 @@ the generated instance.
 ## Usage
 
 ```bash
-cruft create --checkout v26.12.13 https://github.com/ifdd-de/ui
+cruft create --checkout v26.12.14 https://github.com/ifdd-de/ui
 cd <instance>
 npm install
 npm run dev

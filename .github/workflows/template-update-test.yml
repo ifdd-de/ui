@@ -79,6 +79,6 @@ jobs:
         if: steps.previous.outputs.tag != ''
         working-directory: ${{ env.INSTANCE }}
         run: |
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --fetch-retries=5
           npm test
           npm run build
